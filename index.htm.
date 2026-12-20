@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>موقعي الشخصي</title>
+<meta name="claude:search" content="موقع شخصي متكامل بالعربية يعمل كمعرض أعمال. فيه نبذة وخدمات ومهارات ومشاريع قابلة للتصفية حسب النوع، وخط زمني للخبرات وآراء العملاء ونموذج تواصل. يدعم الوضع الداكن والفاتح ويعمل على الموبايل. شبيه بصفحات الـ portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
+<style>
+:root{
+  --bg:#F2F4FA; --surface:#FFFFFF; --ink:#14213D; --muted:#55607A;
+  --accent:#2B4EFF; --accent-ink:#FFFFFF; --line:#D5DAEA; --tint:#DDE3FF; --hdr:rgba(242,244,250,.88);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10152B; --surface:#182041; --ink:#EDF0FF; --muted:#A3ADCF; --accent:#7F96FF;
+    --accent-ink:#10152B; --line:#2A3566; --tint:#222C5C; --hdr:rgba(16,21,43,.88); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10152B; --surface:#182041; --ink:#EDF0FF; --muted:#A3ADCF; --accent:#7F96FF;
+  --accent-ink:#10152B; --line:#2A3566; --tint:#222C5C; --hdr:rgba(16,21,43,.88); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{font-weight:700;text-decoration:none;margin-inline-end:auto}
+header.bar a.l{text-decoration:none;color:var(--muted);font-size:15px}
+header.bar a.l:hover{color:var(--accent)}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
+.icon:hover{border-color:var(--accent)}
+.hero{padding:80px 0 96px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.hero small{display:block;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-size:clamp(44px,10vw,96px);line-height:1.15;margin:0 0 20px;font-weight:700;letter-spacing:-.5px}
+.hero p{max-width:32em;font-size:20px;color:var(--muted);margin:0 0 32px;font-weight:300}
+.avatar{width:190px;height:190px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-size:84px;font-weight:700;border:2px solid var(--accent)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--accent);cursor:pointer;font:inherit;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 32px}
+.about p{max-width:38em;margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.facts div{border-inline-start:3px solid var(--accent);padding-inline-start:16px}
+.facts b{display:block;font-size:26px}
+.facts span{color:var(--muted);font-size:15px}
+.services{list-style:none;margin:0;padding:0}
+.services li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.services li:last-child{border-bottom:0}
+.services h3{margin:0;font-size:20px}
+.services p{margin:0;color:var(--muted)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.skill label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.bar-t{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar-t i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{background:none;border:1px solid var(--line);color:var(--ink);padding:4px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.proj[hidden]{display:none}
+.thumb{height:130px;display:grid;place-items:center;font-size:44px;background:var(--tint)}
+.proj .in{padding:18px 20px 20px}
+.proj h3{margin:0;font-size:19px}
+.proj .tag{color:var(--accent);font-size:14px;font-weight:600}
+.proj p{margin:8px 0 0;color:var(--muted);font-size:16px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15px}
+details p{margin-top:8px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.tl li{position:relative;padding:0 28px 32px 0;padding-inline:28px 0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-8px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl .yr{color:var(--accent);font-weight:600;font-size:15px}
+.tl h3{margin:0;font-size:19px}
+.tl p{margin:4px 0 0;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+blockquote{margin:0;padding-inline-start:20px;border-inline-start:3px solid var(--accent)}
+blockquote p{margin:0 0 8px;font-size:18px}
+blockquote cite{color:var(--muted);font-size:15px;font-style:normal}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}
+.links a{font-size:19px;text-decoration:none;border-bottom:2px solid var(--accent)}
+.cf{display:grid;gap:14px}
+.cf input,.cf textarea{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px}
+.cf textarea{min-height:120px;resize:vertical}
+.cf label{font-size:15px;color:var(--muted);display:grid;gap:4px}
+.cf .btn{justify-self:start}
+footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:720px){
+  header.bar a.l{display:none}
+  .hero{grid-template-columns:1fr;padding:48px 0 64px}.avatar{width:120px;height:120px;font-size:52px;order:-1}
+  .facts,.skills,.work,.quotes,.contact-grid{grid-template-columns:1fr}
+  .services li{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">اسمك هنا</a>
+    <a class="l" href="#about">نبذة</a>
+    <a class="l" href="#services">خدماتي</a>
+    <a class="l" href="#work">أعمالي</a>
+    <a class="l" href="#path">مسيرتي</a>
+    <a class="l" href="#contact">تواصل</a>
+    <button class="icon" id="theme" type="button" aria-label="تبديل الوضع الداكن والفاتح">◐</button>
+  </div>
+</header>
+ 
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <small>متاح لمشاريع جديدة</small>
+      <h1>أصمّم وأبني مواقع تُفهم من أول نظرة.</h1>
+      <p>مصمم ومطور واجهات، أعمل مع أصحاب المشاريع الصغيرة والشركات الناشئة لتحويل الفكرة إلى موقع واضح وسريع.</p>
+      <div class="btns">
+        <a class="btn" href="#work">شاهد أعمالي</a>
+        <a class="btn ghost" href="#contact">ابدأ مشروعًا معي</a>
+      </div>
+    </div>
+    <div class="avatar" aria-hidden="true">ا</div>
+  </div>
+ 
+  <section id="about" class="about">
+    <h2>نبذة عني</h2>
+    <p class="sub">من أنا وكيف أشتغل.</p>
+    <p>أعمل في التصميم والتطوير منذ أكثر من خمس سنوات. أبدأ دائمًا بفهم من سيستخدم الموقع وماذا يريد منه، ثم أصمم أبسط طريق يوصله لهدفه.</p>
+    <p>اكتب هنا فقرة قصيرة عن نفسك وخبراتك وما يميّزك عن غيرك.</p>
+    <div class="facts">
+      <div><b>٤٠+</b><span>مشروع منجز</span></div>
+      <div><b>٢٥</b><span>عميل راضٍ</span></div>
+      <div><b>٥ سنوات</b><span>خبرة عملية</span></div>
+    </div>
+  </section>
+ 
+  <section id="services">
+    <h2>خدماتي</h2>
+    <p class="sub">ما يمكنني تنفيذه لك من الفكرة حتى الإطلاق.</p>
+    <ul class="services">
+      <li><h3>تصميم الواجهات</h3><p>شاشات واضحة وسهلة الاستخدام للمواقع والتطبيقات، مع نماذج تجريبية قبل البناء.</p></li>
+      <li><h3>تطوير المواقع</h3><p>مواقع سريعة تعمل على كل الأجهزة، وتدعم اللغة العربية والاتجاه من اليمين لليسار.</p></li>
+      <li><h3>الهوية البصرية</h3><p>شعار وألوان وخطوط تعطي مشروعك شخصية ثابتة في كل مكان.</p></li>
+      <li><h3>صيانة وتحسين</h3><p>تحديث المواقع القديمة وتسريعها وإصلاح مشاكلها.</p></li>
+    </ul>
+  </section>
+ 
+  <section id="skills">
+    <h2>مهاراتي</h2>
+    <p class="sub">الأدوات التي أستخدمها يوميًا.</p>
+    <div class="skills">
+      <div class="skill"><label><span>HTML و CSS</span><span>٩٥٪</span></label><div class="bar-t"><i style="width:95%"></i></div></div>
+      <div class="skill"><label><span>JavaScript</span><span>٨٥٪</span></label><div class="bar-t"><i style="width:85%"></i></div></div>
+      <div class="skill"><label><span>Figma</span><span>٩٠٪</span></label><div class="bar-t"><i style="width:90%"></i></div></div>
+      <div class="skill"><label><span>تصميم الشعارات</span><span>٧٥٪</span></label><div class="bar-t"><i style="width:75%"></i></div></div>
+      <div class="skill"><label><span>React</span><span>٧٠٪</span></label><div class="bar-t"><i style="width:70%"></i></div></div>
+      <div class="skill"><label><span>كتابة المحتوى</span><span>٨٠٪</span></label><div class="bar-t"><i style="width:80%"></i></div></div>
+    </div>
+  </section>
+ 
+  <section id="work">
+    <h2>أعمالي</h2>
+    <p class="sub">اختر نوع المشروع لتصفية القائمة.</p>
+    <div class="filters" role="group" aria-label="تصفية المشاريع">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">الكل</button>
+      <button class="chip" type="button" data-f="web" aria-pressed="false">مواقع</button>
+      <button class="chip" type="button" data-f="app" aria-pressed="false">تطبيقات</button>
+      <button class="chip" type="button" data-f="brand" aria-pressed="false">هوية بصرية</button>
+    </div>
+    <div class="work">
+      <article class="proj" data-c="app"><div class="thumb">✅</div><div class="in"><span class="tag">تطبيق · ٢٠٢٦</span><h3>تطبيق متابعة المهام</h3><p>تطبيق بسيط لتنظيم المهام اليومية مع تذكيرات.</p>
+        <details><summary>تفاصيل المشروع</summary><p>المشكلة: المستخدمون يتركون التطبيقات المعقدة. الحل: شاشة واحدة لإضافة المهمة وإنهائها. النتيجة: زاد الاستخدام اليومي بنسبة ٣٠٪.</p></details></div></article>
+      <article class="proj" data-c="web"><div class="thumb">🛍️</div><div class="in"><span class="tag">موقع · ٢٠٢٥</span><h3>موقع متجر محلي</h3><p>موقع تعريفي لمتجر صغير مع قائمة منتجات وطلب عبر واتساب.</p>
+        <details><summary>تفاصيل المشروع</summary><p>المشكلة: المتجر بلا حضور على الإنترنت. الحل: موقع سريع بصور المنتجات وزر طلب مباشر. النتيجة: ارتفعت الطلبات الأسبوعية إلى الضعف.</p></details></div></article>
+      <article class="proj" data-c="brand"><div class="thumb">☕</div><div class="in"><span class="tag">هوية · ٢٠٢٤</span><h3>هوية بصرية لمقهى</h3><p>شعار وألوان وقائمة طعام مطبوعة لمقهى في حيّ سكني.</p>
+        <details><summary>تفاصيل المشروع</summary><p>المشكلة: المقهى يشبه غيره. الحل: شعار مستوحى من فنجان القهوة المحلي وألوان دافئة. النتيجة: هوية موحدة على القائمة واللافتة والأكواب.</p></details></div></article>
+      <article class="proj" data-c="web"><div class="thumb">📚</div><div class="in"><span class="tag">موقع · ٢٠٢٤</span><h3>منصة دروس خصوصية</h3><p>موقع يعرض المدرسين ويتيح حجز موعد بخطوتين.</p>
+        <details><summary>تفاصيل المشروع</summary><p>المشكلة: الحجز يتم بمكالمات كثيرة. الحل: صفحة لكل مدرس وتقويم حجز بسيط. النتيجة: قلّت المكالمات إلى النصف.</p></details></div></article>
+      <article class="proj" data-c="app"><div class="thumb">💧</div><div class="in"><span class="tag">تطبيق · ٢٠٢٣</span><h3>تطبيق تذكير شرب الماء</h3><p>تطبيق خفيف يذكّرك بالشرب ويعرض تقدمك خلال اليوم.</p>
+        <details><summary>تفاصيل المشروع</summary><p>المشكلة: نسيان الشرب أثناء العمل. الحل: تذكيرات ذكية حسب نشاطك. النتيجة: تقييم ٤٫٦ من خمسة في المتجر.</p></details></div></article>
+      <article class="proj" data-c="brand"><div class="thumb">🎨</div><div class="in"><span class="tag">هوية · ٢٠٢٣</span><h3>شعار استوديو تصوير</h3><p>شعار ونظام ألوان لاستوديو تصوير ناشئ.</p>
+        <details><summary>تفاصيل المشروع</summary><p>المشكلة: الاسم جديد وغير معروف. الحل: شعار يعتمد على شكل العدسة. النتيجة: استخدام الشعار على الموقع والمطبوعات والحسابات.</p></details></div></article>
+    </div>
+  </section>
+ 
+  <section id="path">
+    <h2>مسيرتي</h2>
+    <p class="sub">أهم المحطات بالترتيب.</p>
+    <ul class="tl">
+      <li><span class="yr">٢٠٢٤ – الآن</span><h3>مصمم ومطور مستقل</h3><p>أعمل مع عملاء من مصر والخليج على مواقع وهويات بصرية.</p></li>
+      <li><span class="yr">٢٠٢١ – ٢٠٢٤</span><h3>مطور واجهات في شركة برمجيات</h3><p>بناء لوحات تحكم ومتاجر إلكترونية ضمن فريق من ثمانية أشخاص.</p></li>
+      <li><span class="yr">٢٠٢٠ – ٢٠٢١</span><h3>مصمم متدرب</h3><p>تعلمت أساسيات التصميم وتجربة المستخدم على مشاريع حقيقية.</p></li>
+      <li><span class="yr">٢٠٢٠</span><h3>التخرج</h3><p>بكالوريوس في الحاسبات والمعلومات.</p></li>
+    </ul>
+  </section>
+ 
+  <section id="voices">
+    <h2>ماذا قال العملاء</h2>
+    <p class="sub">آراء من عملت معهم.</p>
+    <div class="quotes">
+      <blockquote><p>“سلّم المشروع قبل الموعد، والموقع أسهل بكثير مما توقعت.”</p><cite>صاحب متجر محلي</cite></blockquote>
+      <blockquote><p>“فهم فكرتنا من أول اجتماع، وكانت تعديلاته دائمًا في مكانها.”</p><cite>مؤسسة شركة ناشئة</cite></blockquote>
+    </div>
+  </section>
+ 
+  <section id="contact">
+    <h2>لنتحدث</h2>
+    <p class="sub">اكتب لي عن مشروعك وأرد خلال يومين.</p>
+    <div class="contact-grid">
+      <ul class="links">
+        <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><a href="#contact">واتساب: ٠١٠٠٠٠٠٠٠٠٠</a></li>
+        <li><a href="#contact">لينكدإن</a></li>
+        <li><a href="#contact">بيهانس</a></li>
+      </ul>
+      <div class="cf">
+        <label>الاسم<input id="n" type="text" autocomplete="name"></label>
+        <label>رسالتك<textarea id="m"></textarea></label>
+        <button class="btn" type="button" id="send">افتح الرسالة في بريدي</button>
+      </div>
+    </div>
+  </section>
+ 
+  <footer><span>© ٢٠٢٦ اسمك هنا. جميع الحقوق محفوظة.</span><a href="#top">العودة للأعلى</a></footer>
+</main>
+ 
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var s=localStorage.getItem("theme");if(s)root.setAttribute("data-theme",s);}catch(e){}
+  document.getElementById("theme").addEventListener("click",function(){
+    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+    var v=dark?"light":"dark";root.setAttribute("data-theme",v);
+    try{localStorage.setItem("theme",v);}catch(e){}
+  });
+  var chips=document.querySelectorAll(".chip"),projs=document.querySelectorAll(".proj");
+  chips.forEach(function(c){c.addEventListener("click",function(){
+    chips.forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});
+    var f=c.dataset.f;
+    projs.forEach(function(p){p.hidden=!(f==="all"||p.dataset.c===f);});
+  });});
+  document.getElementById("send").addEventListener("click",function(){
+    var n=document.getElementById("n").value,m=document.getElementById("m").value;
+    var body=encodeURIComponent((n?"الاسم: "+n+"\n\n":"")+m);
+    location.href="mailto:you@example.com?subject="+encodeURIComponent("رسالة من الموقع")+"&body="+body;
+  });
+})();
+</script>
+</body>
+</html>
+ 
